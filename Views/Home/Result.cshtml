@@ -1,0 +1,28 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Результат</title>
+    <link href="~/Content/Styles.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <h2>Введённые данные</h2>
+
+    <div>
+        <p><strong>ID:</strong> @ViewBag.Id</p>
+        <p><strong>Название:</strong> @ViewBag.Name</p>
+        <p><strong>Описание:</strong> @ViewBag.Description</p>
+        <p><strong>Дата создания:</strong> @ViewBag.CreatedDate</p>
+        <p><strong>Активна:</strong> @ViewBag.IsActive</p>
+        <p><strong>Категория:</strong> @ViewBag.Category</p>
+    </div>
+
+    <div>
+        @Html.ActionLink("Вернуться к форме", "Index")
+    </div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Добавить запись</title>
+    <link href="~/Content/Styles.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <h2>Добавление записи в базу данных</h2>
+
+    @using (Html.BeginForm())
+    {
+        <div>
+            <label>ID (число, не равное 0):</label>
+            @Html.TextBox("id", null, new { type = "number" })
+        </div>
+        <div>
+            <label>Название:</label>
+            @Html.TextBox("name")
+        </div>
+        <div>
+            <label>Описание:</label>
+            @Html.TextArea("description")
+        </div>
+        <div>
+            <label>Дата создания:</label>
+            @Html.TextBox("createdDate", null, new { type = "date" })
+        </div>
+        <div>
+            <label>Активна:</label>
+            @Html.CheckBox("isActive")
+        </div>
+        <div>
+            <label>Категория:</label>
+            @Html.DropDownList("category", new SelectList(new[] { "Таблицы", "Представления", "Процедуры", "Функции" }), "Выберите категорию")
+        </div>
+        <div>
+            <input type="submit" value="Отправить" />
+        </div>
+    }
+</body>
+</html>
